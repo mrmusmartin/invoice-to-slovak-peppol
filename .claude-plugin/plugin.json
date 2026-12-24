@@ -1,0 +1,10 @@
+{
+  "name": "sk-efaktura-xml",
+  "version": "1.2.0",
+  "description": "Slovenské e-faktúry v XML (Peppol BIS Billing 3.0 / UBL 2.1) z PDF faktúr a dobropisov, s vnútornou kontrolou a validáciou oficiálnymi pravidlami.",
+  "author": { "name": "mrmusmartin" },
+  "homepage": "https://github.com/mrmusmartin/invoice-to-slovak-peppol",
+  "repository": "https://github.com/mrmusmartin/invoice-to-slovak-peppol",
+  "license": "MIT",
+  "keywords": ["e-faktura", "efaktura", "peppol", "ubl", "einvoice", "slovakia", "slovensko"]
+}

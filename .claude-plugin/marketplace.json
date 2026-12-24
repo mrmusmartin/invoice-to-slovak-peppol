@@ -1,0 +1,12 @@
+{
+  "name": "sk-efaktura-xml",
+  "owner": { "name": "mrmusmartin" },
+  "plugins": [
+    {
+      "name": "sk-efaktura-xml",
+      "source": "./",
+      "description": "Slovenské e-faktúry v XML (Peppol BIS Billing 3.0 / UBL 2.1) z PDF dokladov.",
+      "version": "1.2.0"
+    }
+  ]
+}
