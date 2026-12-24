@@ -1,5 +1,7 @@
 # sk-efaktura-xml
 
+**Slovensky** · [English](#english)
+
 Skill pre Claude, ktorý z PDF faktúr, dobropisov a iných daňových dokladov vyrobí **slovenské e-faktúry v XML**
 vo formáte **Peppol BIS Billing 3.0 (UBL 2.1)**, teda vo formáte povinnej e-faktúry na Slovensku od 1. 1. 2027.
 
@@ -67,3 +69,47 @@ Bez nich validácia vrstvu Peppol preskočí a upozorní na to.
 
 Skripty a texty skillu: [MIT](LICENSE). Pribalené schémy UBL a pravidlá CEN majú vlastné licencie, pozri
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## English
+
+A Claude skill that turns PDF invoices, credit notes and other tax documents into **Slovak e-invoices in XML**
+(**Peppol BIS Billing 3.0 / UBL 2.1**), the format of the mandatory e-invoice in Slovakia from 1 January 2027.
+
+Claude reads the documents and decides what each value means. The bundled Python scripts build the XML,
+recalculate the totals, add the Slovak specifics (electronic address scheme `0245` = tax ID, company ID scheme
+`0158`) and check the result.
+
+**Language:** the skill instructions and the script messages are in Slovak. You can write to Claude in English;
+the skill tells it to write the final report in your language.
+
+**Install in claude.ai or the Claude app:** download `sk-efaktura-xml-1.2.skill` from the
+[latest release](https://github.com/mrmusmartin/invoice-to-slovak-peppol/releases/latest) and upload it in
+**Settings → Capabilities → Skills**.
+
+**Install in Claude Code:**
+
+```
+/plugin marketplace add mrmusmartin/invoice-to-slovak-peppol
+/plugin install sk-efaktura-xml@sk-efaktura-xml
+```
+
+**Use:** point Claude to a folder with your PDFs and ask, for example, "convert these invoices to Slovak
+e-invoice XML". The XML files are saved to an `efaktury-xml` subfolder.
+
+**Requirements:** Python 3. The official validation also needs `python -m pip install saxonche xmlschema`.
+
+**Peppol rules are not bundled**, because OpenPeppol does not publish them under a licence that allows
+redistribution. Run this once from the skill folder before the first validation to download them from OpenPeppol:
+
+```
+python scripts/update_peppol_rules.py
+```
+
+Without them, validation covers only the UBL 2.1 schema and the CEN EN 16931 rules, skips the Peppol layer
+(including the Slovak `SK-R-…` rules) and says so.
+
+**Limits:** the skill does not send invoices to the Peppol network or to the Slovak tax authority, and it does not
+guarantee that an access point or the authority will accept them.
+
+**Licence:** [MIT](LICENSE) for the scripts and texts; the bundled UBL schemas and CEN rules keep their own
+licences, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
